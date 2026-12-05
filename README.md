@@ -8,12 +8,12 @@ Open `index.html` in a browser. For local development, you can also start a stat
 
 ## Personalize your portfolio
 
-Open `index.html` in a text editor and replace the bracketed prompts, such as `[Your Name]`, with your details. The page includes Home, About Me, Education, Technical Skills, Projects, Certifications, and Contact sections.
+Open `index.html` in a text editor to update the portfolio. It is already personalized with Vaddimukkala Drakshayani's name, fourth-year B.Tech CSE status, HTML/CSS/Python skills, and the two projects provided. Remaining bracketed prompts mark details that have not been supplied; replace them only with accurate information. The page includes Home, About Me, Education, Technical Skills, Projects, Certifications, and Contact sections.
 
-- **Education:** Fill in your B.Tech, Intermediate, and SSC details. Add grades only if you want to share them.
-- **Technical skills:** Replace the prompts with technologies you actually know.
-- **Projects:** The Placement Management System card is included. Describe what you built and add only the technologies, repository, or demo that apply to your project. Copy the `<article class="project-card">` block to add another project.
-- **Contact:** Update the email, city, LinkedIn, and GitHub links. Remove any links you do not want to share.
+- **Education:** The B.Tech Computer Science and Engineering entry reflects current fourth-year study. Add Intermediate and SSC schools or dates if you want to include them.
+- **Technical skills:** HTML, CSS, and Python are listed. Add other technologies only if they are accurate.
+- **Projects:** The Placement Management System and Personal Portfolio Website entries use the descriptions and technologies provided. Copy an `<article class="project-card">` block to add another project.
+- **Contact:** Add an email address or professional profile link when you are ready to share one.
 - **Colors and layout:** Edit the CSS custom properties at the top of `styles.css`. The stylesheet includes layouts for phones and larger screens.
 
 ## Add certificate PDFs
