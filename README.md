@@ -8,23 +8,24 @@ Open `index.html` in a browser. For local development, you can also start a stat
 
 ## Personalize your portfolio
 
-Open `index.html` in a text editor to update the portfolio. It is already personalized with Vaddimukkala Drakshayani's name, fourth-year B.Tech CSE status, HTML/CSS/Python skills, and the two projects provided. Remaining bracketed prompts mark details that have not been supplied; replace them only with accurate information. The page includes Home, About Me, Education, Technical Skills, Projects, Certifications, and Contact sections.
+Open `index.html` in a text editor to update the portfolio. It includes Vaddimukkala Drakshayani's provided education, HTML/CSS/Python skills, three project cards, and public email/GitHub/LinkedIn links. The Web UI Project description and technologies remain prompts because those details were not supplied. Add only accurate information.
 
-- **Education:** The B.Tech Computer Science and Engineering entry reflects current fourth-year study. Add Intermediate and SSC schools or dates if you want to include them.
+- **Education:** B.Tech, Intermediate, and SSC details are included as provided. Edit their education cards to update them.
 - **Technical skills:** HTML, CSS, and Python are listed. Add other technologies only if they are accurate.
-- **Projects:** The Placement Management System and Personal Portfolio Website entries use the descriptions and technologies provided. Copy an `<article class="project-card">` block to add another project.
-- **Contact:** The section publicly lists email, GitHub, and LinkedIn links. The contact form uses a `mailto:` link to open the visitor's email app with the message prepared. There is no server-side form handler, so the website does not send or store form submissions; the visitor must review and send the email from their email app.
+- **Projects:** The Placement Management System and Personal Portfolio Website entries use the descriptions and technologies provided. The Portfolio Website links to this repository. Add a verified repository URL to another project only when one is available. Copy an `<article class="project-card">` block to add another project.
+- **Resume:** The home-page button opens an email request for a resume. No resume file was provided or added.
+- **Certifications and achievements:** No credentials or achievements were supplied, so both cards say that none are listed. Replace this text with verified items if you have them. Add certificate PDFs to the `certificates` folder and link only to files that exist.
+- **Contact:** The section publicly lists email, GitHub, and LinkedIn; it does not display a phone number. The contact form uses a `mailto:` link to open the visitor's email app with the message prepared. There is no server-side form handler, so the website does not send or store form submissions; the visitor must review and send the email from their email app.
 - **Colors and layout:** Edit the CSS custom properties at the top of `styles.css`. The stylesheet includes layouts for phones and larger screens.
 
 ## Add certificate PDFs
 
-1. Create a `certificates` folder beside `index.html`.
-2. Copy your PDF certificates into that folder.
-3. In `index.html`, replace `[Certificate name]`, `[Issuing organization]`, and `[Year]`.
-4. Change the certificate link's `href` to the matching file, for example `certificates/web-development.pdf`.
-5. Copy the certificate card if you want to add more. Remove the example card if you have no certificates to list.
+1. Copy your PDF certificate into the existing `certificates` folder.
+2. Update the Certifications card in `index.html` with the certificate name, issuing organization, and date.
+3. Add a link to the PDF only after the file exists, for example `certificates/web-development.pdf`.
+4. Duplicate the recognition card for additional verified certificates.
 
-The sample link points to `certificates/your-certificate.pdf`; add a real PDF at that path or update the link before publishing. No certificate files or credentials are included.
+No certificate files or credentials are included.
 
 ## Files
 
