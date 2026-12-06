@@ -32,3 +32,36 @@ if (menuButton && navigation) {
     }
   });
 }
+
+function createContactEmailUrl(formData) {
+  const recipient = "drakshadraksha854@gmail.com";
+  const subject = String(formData.get("subject") || "")
+    .replace(/[\r\n]+/g, " ")
+    .replace(/\b(bcc|cc|to)\s*:/gi, "$1 -")
+    .trim();
+  const message = [
+    `Name: ${String(formData.get("name") || "").trim()}`,
+    `Email: ${String(formData.get("email") || "").trim()}`,
+    "",
+    String(formData.get("message") || "").trim(),
+  ].join("\n");
+
+  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+}
+
+const contactForm = document.querySelector("#contact-form");
+const contactFormStatus = document.querySelector("#contact-form-status");
+
+if (contactForm instanceof HTMLFormElement) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(contactForm);
+    const emailUrl = createContactEmailUrl(formData);
+
+    if (contactFormStatus) {
+      contactFormStatus.textContent = "Your email app should open with this message. Review and send it there; the website does not send or store messages.";
+    }
+
+    window.location.href = emailUrl;
+  });
+}

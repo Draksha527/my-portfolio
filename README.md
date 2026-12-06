@@ -13,7 +13,7 @@ Open `index.html` in a text editor to update the portfolio. It is already person
 - **Education:** The B.Tech Computer Science and Engineering entry reflects current fourth-year study. Add Intermediate and SSC schools or dates if you want to include them.
 - **Technical skills:** HTML, CSS, and Python are listed. Add other technologies only if they are accurate.
 - **Projects:** The Placement Management System and Personal Portfolio Website entries use the descriptions and technologies provided. Copy an `<article class="project-card">` block to add another project.
-- **Contact:** Add an email address or professional profile link when you are ready to share one.
+- **Contact:** The section publicly lists email, GitHub, and LinkedIn links. The contact form uses a `mailto:` link to open the visitor's email app with the message prepared. There is no server-side form handler, so the website does not send or store form submissions; the visitor must review and send the email from their email app.
 - **Colors and layout:** Edit the CSS custom properties at the top of `styles.css`. The stylesheet includes layouts for phones and larger screens.
 
 ## Add certificate PDFs
