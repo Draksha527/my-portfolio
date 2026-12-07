@@ -119,8 +119,8 @@ textarea:focus-visible {
   display: none;
   align-items: stretch;
   flex-direction: column;
-  gap: 0;
-  padding: 8px 16px 18px;
+  gap: 8px;
+  padding: 12px 16px 18px;
   border-bottom: 1px solid var(--line);
   background: #fff;
   box-shadow: 0 10px 18px rgb(16 37 68 / 6%);
@@ -133,13 +133,13 @@ textarea:focus-visible {
 .navigation a,
 .back-to-top {
   display: flex;
-  min-height: 48px;
+  min-height: 44px;
   align-items: center;
   color: #536071;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .navigation a:hover,
@@ -148,13 +148,24 @@ textarea:focus-visible {
 }
 
 .navigation a {
-  padding: 11px 0;
-  border-top: 1px solid #eef1f4;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
   overflow-wrap: anywhere;
 }
 
-.navigation .nav-contact {
+.navigation a:hover {
+  transform: translateY(-1px);
+  border-color: #b8c5d3;
+  background: var(--soft);
   color: var(--navy);
+}
+
+.navigation a[aria-current="location"] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
 }
 
 .menu-toggle {
@@ -260,7 +271,11 @@ h1 {
 }
 
 h1 span {
-  color: var(--blue);
+  color: inherit;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
 }
 
 .hero-description {
@@ -1003,16 +1018,15 @@ code {
     display: flex;
     align-items: center;
     flex-direction: row;
-    gap: clamp(16px, 2vw, 27px);
+    gap: clamp(6px, .8vw, 12px);
     padding: 0;
     border: 0;
     box-shadow: none;
   }
 
   .navigation a {
-    min-height: 44px;
-    padding: 0;
-    border-top: 0;
+    min-height: 42px;
+    padding: 0 10px;
     font-size: 12px;
   }
 

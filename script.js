@@ -7,6 +7,29 @@ if (yearLabel) {
 }
 
 if (menuButton && navigation) {
+  const navigationLinks = Array.from(navigation.querySelectorAll('a[href^="#"]'));
+  const updateActiveNavigation = () => {
+    const header = document.querySelector(".site-header");
+    const scrollPosition = window.scrollY + (header?.offsetHeight || 0) + 160;
+    let activeLink = null;
+
+    for (const link of navigationLinks) {
+      const section = document.querySelector(link.getAttribute("href"));
+      const sectionTop = section ? section.getBoundingClientRect().top + window.scrollY : Infinity;
+      if (sectionTop <= scrollPosition) {
+        activeLink = link;
+      }
+    }
+
+    for (const link of navigationLinks) {
+      if (link === activeLink) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  };
+
   const closeMenu = ({ restoreFocus = false } = {}) => {
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open navigation");
@@ -50,7 +73,11 @@ if (menuButton && navigation) {
     if (window.innerWidth >= 901) {
       closeMenu();
     }
+    updateActiveNavigation();
   });
+
+  window.addEventListener("scroll", updateActiveNavigation, { passive: true });
+  updateActiveNavigation();
 }
 
 function createContactEmailUrl(formData) {
