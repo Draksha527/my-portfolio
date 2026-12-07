@@ -8,15 +8,15 @@ Open `index.html` in a browser. For local development, you can also start a stat
 
 ## Mobile layout and profile photo
 
-The site uses a mobile-first layout with a collapsible navigation menu, touch-sized controls, and responsive cards. No profile photo is currently included, so the Home section shows an editable placeholder instead of an invented image.
+The site uses a mobile-first layout with a collapsible navigation menu, touch-sized controls, and responsive cards. The Home section displays the profile photo from `profile.jpg.jpeg` in a circular crop.
 
-To add your photo, save an optimized image as `assets/profile-photo.jpg`, then replace the `profile-photo-placeholder` element in `index.html` with:
+To replace the photo, add your image to the repository and update the `src` on the Home section's profile `<img>` in `index.html` to its repository-relative path:
 
 ```html
-<img class="profile-photo" src="assets/profile-photo.jpg" alt="Vaddimukkala Drakshayani" width="112" height="112" fetchpriority="high" decoding="async">
+<img class="profile-photo" src="profile.jpg.jpeg" alt="Vaddimukkala Drakshayani" width="320" height="320" fetchpriority="high" decoding="async">
 ```
 
-Use a compressed WebP or JPEG image that is square-cropped; set the `src` to its actual file path if you choose a different name. The photo should be small enough for quick mobile loading.
+The existing portrait is cropped to a circle with CSS; keep a square crop centered on the face if you replace it. Compress large images to help them load quickly on mobile.
 
 ## Personalize your portfolio
 
