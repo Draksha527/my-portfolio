@@ -139,7 +139,7 @@ textarea:focus-visible {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .navigation a:hover,
@@ -150,22 +150,21 @@ textarea:focus-visible {
 .navigation a {
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-  overflow-wrap: anywhere;
-}
-
-.navigation a:hover {
-  transform: translateY(-1px);
-  border-color: #b8c5d3;
-  background: var(--soft);
+  border-radius: 999px;
+  background: #f3f7fb;
+  box-shadow: 0 2px 7px rgb(16 37 68 / 6%);
   color: var(--navy);
+  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
+.navigation a:hover,
 .navigation a[aria-current="location"] {
+  transform: translateY(-1px);
   border-color: var(--navy);
   background: var(--navy);
   color: #fff;
+  box-shadow: 0 4px 10px rgb(16 37 68 / 16%);
 }
 
 .menu-toggle {
