@@ -7,10 +7,13 @@ if (yearLabel) {
 }
 
 if (menuButton && navigation) {
-  const closeMenu = () => {
+  const closeMenu = ({ restoreFocus = false } = {}) => {
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open navigation");
     navigation.classList.remove("is-open");
+    if (restoreFocus) {
+      menuButton.focus();
+    }
   };
 
   menuButton.addEventListener("click", () => {
@@ -27,7 +30,24 @@ if (menuButton && navigation) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+      closeMenu({ restoreFocus: true });
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      menuButton.getAttribute("aria-expanded") === "true"
+      && event.target instanceof Node
+      && !navigation.contains(event.target)
+      && !menuButton.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 901) {
       closeMenu();
     }
   });

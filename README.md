@@ -6,12 +6,24 @@ A responsive, single-page professional portfolio built with plain HTML, CSS, and
 
 Open `index.html` in a browser. For local development, you can also start a static server from this folder, such as VS Code's Live Server extension.
 
+## Mobile layout and profile photo
+
+The site uses a mobile-first layout with a collapsible navigation menu, touch-sized controls, and responsive cards. No profile photo is currently included, so the Home section shows an editable placeholder instead of an invented image.
+
+To add your photo, save an optimized image as `assets/profile-photo.jpg`, then replace the `profile-photo-placeholder` element in `index.html` with:
+
+```html
+<img class="profile-photo" src="assets/profile-photo.jpg" alt="Vaddimukkala Drakshayani" width="112" height="112" fetchpriority="high" decoding="async">
+```
+
+Use a compressed WebP or JPEG image that is square-cropped; set the `src` to its actual file path if you choose a different name. The photo should be small enough for quick mobile loading.
+
 ## Personalize your portfolio
 
-Open `index.html` in a text editor to update the portfolio. It includes Vaddimukkala Drakshayani's provided education, HTML/CSS/Python skills, three project cards, and public email/GitHub/LinkedIn links. The Web UI Project description and technologies remain prompts because those details were not supplied. Add only accurate information.
+Open `index.html` in a text editor to update the portfolio. It includes Vaddimukkala Drakshayani's provided education, HTML/CSS/Python/Java/JavaScript skills, three project cards, and public email/GitHub/LinkedIn links. The Web UI Project description and technologies remain prompts because those details were not supplied. Add only accurate information.
 
 - **Education:** B.Tech, Intermediate, and SSC details are included as provided. Edit their education cards to update them.
-- **Technical skills:** HTML, CSS, and Python are listed. Add other technologies only if they are accurate.
+- **Technical skills:** HTML, CSS, Python, Java, and JavaScript are listed. Add other technologies only if they are accurate.
 - **Projects:** The Placement Management System and Personal Portfolio Website entries use the descriptions and technologies provided. The Portfolio Website links to this repository. Add a verified repository URL to another project only when one is available. Copy an `<article class="project-card">` block to add another project.
 - **Resume:** The home-page button opens an email request for a resume. No resume file was provided or added.
 - **Certifications and achievements:** No credentials or achievements were supplied, so both cards say that none are listed. Replace this text with verified items if you have them. Add certificate PDFs to the `certificates` folder and link only to files that exist.
