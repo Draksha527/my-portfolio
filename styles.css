@@ -199,12 +199,95 @@ textarea:focus-visible {
 
 .hero {
   position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 0;
   flex-direction: column;
   justify-content: center;
   border-bottom: 1px solid var(--line);
   background: #fff;
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgb(65 106 157 / 8%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(220 234 249 / 42%), rgb(220 234 249 / 0%) 72%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero::before {
+  top: 14%;
+  right: clamp(24px, 8vw, 110px);
+  width: clamp(120px, 19vw, 230px);
+  aspect-ratio: 1;
+}
+
+.hero::after {
+  bottom: 12%;
+  left: clamp(12px, 5vw, 72px);
+  width: clamp(72px, 10vw, 128px);
+  aspect-ratio: 1;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-shape {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+html.motion-ready .hero-copy > *,
+html.motion-ready .hero-aside {
+  animation: hero-enter 650ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+html.motion-ready .hero-copy > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+html.motion-ready .hero-copy > :nth-child(3) {
+  animation-delay: 150ms;
+}
+
+html.motion-ready .hero-copy > :nth-child(4) {
+  animation-delay: 220ms;
+}
+
+html.motion-ready .hero-copy > :nth-child(5) {
+  animation-delay: 280ms;
+}
+
+html.motion-ready .hero-aside {
+  animation-delay: 180ms;
+}
+
+html.motion-ready .hero::before,
+html.motion-ready .hero::after {
+  animation: float-shape 9s ease-in-out infinite;
+}
+
+html.motion-ready .hero::after {
+  animation-delay: -4.5s;
 }
 
 .hero-layout {
@@ -303,7 +386,13 @@ section[id] {
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgb(16 37 68 / 15%);
 }
 
 .button-primary {
@@ -422,6 +511,17 @@ section[id] {
 
 .section-content {
   padding-top: 22px;
+}
+
+html.motion-ready .scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(.2, .7, .2, 1), transform 650ms cubic-bezier(.2, .7, .2, 1);
+}
+
+html.motion-ready .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .about-copy p {
@@ -576,6 +676,23 @@ section[id] {
   letter-spacing: 0;
 }
 
+.skill-card h3::after {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  transform: scale(.6);
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
+  transition: transform 450ms ease, box-shadow 450ms ease;
+}
+
+html.motion-ready .skill-card.is-visible h3::after {
+  transform: scale(1);
+  box-shadow: 0 0 0 4px rgb(65 106 157 / 11%);
+}
+
 .skill-card p {
   margin: 0;
   color: var(--muted);
@@ -596,12 +713,14 @@ section[id] {
   border: 1px solid var(--line);
   border-radius: 4px;
   background: #fff;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-4px);
   border-color: #c7d2df;
-  box-shadow: 0 8px 20px rgb(16 37 68 / 5%);
+  box-shadow: 0 12px 24px rgb(16 37 68 / 8%);
 }
 
 .project-details {
@@ -680,6 +799,14 @@ section[id] {
   border: 1px solid var(--line);
   border-radius: 4px;
   background: #fff;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.recognition-card:hover,
+.recognition-card:focus-within {
+  transform: translateY(-4px);
+  border-color: #c7d2df;
+  box-shadow: 0 12px 24px rgb(16 37 68 / 8%);
 }
 
 .recognition-label {
@@ -1120,6 +1247,12 @@ code {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation: none !important;
     transition-duration: .01ms !important;
+  }
+
+  html.motion-ready .scroll-reveal {
+    opacity: 1;
+    transform: none;
   }
 }
