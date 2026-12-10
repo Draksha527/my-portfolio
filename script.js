@@ -80,6 +80,37 @@ if (menuButton && navigation) {
   updateActiveNavigation();
 }
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealTargets = document.querySelectorAll(
+  "#about .section-heading, #about .about-copy, "
+  + "#education .section-heading, #education .education-item, "
+  + "#skills .section-heading, #skills .section-content, #skills .skill-card, "
+  + "#projects .section-heading, #projects .project-card, "
+  + "#certifications .section-heading, #certifications .recognition-card, "
+  + "#contact .contact-heading, #contact .contact-details, #contact .contact-form",
+);
+
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("motion-ready");
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -24px 0px",
+  });
+
+  for (const target of revealTargets) {
+    target.classList.add("scroll-reveal");
+    revealObserver.observe(target);
+  }
+}
+
 function createContactEmailUrl(formData) {
   const recipient = "drakshadraksha854@gmail.com";
   const subject = String(formData.get("subject") || "")
